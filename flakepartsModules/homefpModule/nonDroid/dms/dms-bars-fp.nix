@@ -29,6 +29,7 @@ _: {
     baseCenterWidgets = [];
 
     baseRightWidgets = [
+      "battery"
       "capsLockIndicator"
       {
         enabled = true;
@@ -124,6 +125,11 @@ _: {
       {
         enabled = true;
         id = "smartTimer";
+        overflowMode = "always";
+      }
+      {
+        enabled = true;
+        id = "batteryPlus";
         overflowMode = "always";
       }
     ];
