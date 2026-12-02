@@ -1,6 +1,8 @@
 {self, ...}: {
   flake.nixosModules.configuration = {
     config,
+    inputs,
+    mv,
     pkgs-global,
     pkgs-unstable,
     lib,
@@ -8,6 +10,16 @@
   }: {
     # Tell NixOS to use our unified global pkgs payload
     nixpkgs.pkgs = pkgs-global;
+
+    warnings =
+      lib.optional (
+        (inputs.nixpkgs.rev or null)
+        != null
+        && ((mv.flakeAt "tip").rev or null) != null
+        && inputs.nixpkgs.rev != (mv.flakeAt "tip").rev
+      ) ''
+        inputs.nixpkgs (${inputs.nixpkgs.rev}) is out of sync with multiverse tip (${(mv.flakeAt "tip").rev}). Run: ksvnh --wf
+      '';
 
     imports = [
       #./hardware-configuration.nix # Include the results of the hardware scan.

@@ -130,7 +130,7 @@ in {
           echo "Discovered ''${#ALL_RELAYS[@]} active relays for parallel reconciliation across ''${#USER_PAIRS[@]} account(s)."
 
           echo "=== [3/4] Multi-Stream Parallel Replication (Authored, Mentions, Mail) ==="
-                
+
           # OpSec Fail-Closed Kill-Switch: Ensure Tor SOCKS5 proxy is responsive before connecting to public relays
           TOR_READY=0
           for attempt in 1 2 3; do

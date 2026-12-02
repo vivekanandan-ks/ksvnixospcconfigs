@@ -180,10 +180,7 @@
     };
     fast-nix-gc = {
       url = "github:Mic92/fast-nix-gc";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        treefmt-nix.follows = "treefmt-nix";
-      };
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     fips = {
       url = "github:jmcorgan/fips/v0.5.3";
@@ -266,7 +263,7 @@
       };
     };
     nixpkgs = {
-      url = "github:nixos/nixpkgs/04906337b6d53e8bb0eaf0470ae9f070a4d4eb55";
+      url = "github:nixos/nixpkgs/e713fda5ec9fad59317d86214b1ee646a11896ea";
     };
     nur = {
       url = "github:nix-community/NUR";

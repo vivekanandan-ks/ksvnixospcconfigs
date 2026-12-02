@@ -36,10 +36,47 @@
         [[ -d .git || -d .jj ]] && : > .jj-info || true
       }
 
+      synced=false
+      sync_flake() {
+        [[ "$synced" == true ]] && return
+        nix run .#write-flake
+        nix flake lock
+        synced=true
+      }
+
+      do_update=false
+      args=()
+      while [[ $# -gt 0 ]]; do
+        case "$1" in
+          --)
+            args+=("$@")
+            break
+            ;;
+          -u|--update)
+            do_update=true
+            shift
+            ;;
+          -U|--update-input|--update-input=*)
+            echo "Error: Use -u/--update instead of $1 so flake.nix and flake.lock stay in sync." >&2
+            exit 1
+            ;;
+          *)
+            args+=("$1")
+            shift
+            ;;
+        esac
+      done
+      set -- "''${args[@]}"
+
+      if [[ "$do_update" == true && $# -gt 0 ]]; then
+        nix flake update
+        sync_flake
+      fi
+
       # 1. Flake Check & Format: ksvnh -c
       if [[ "''${1:-}" =~ ^(-c|--check)$ ]]; then
         shift
-        nix run .#write-flake
+        sync_flake
         sync_jj_metadata
         nix fmt
         exec nix flake check "$@"
@@ -48,7 +85,7 @@
       # 2. Flake Check (No Build) & Format: ksvnh -co
       if [[ "''${1:-}" =~ ^(-co|--co|--check-only)$ ]]; then
         shift
-        nix run .#write-flake
+        sync_flake
         sync_jj_metadata
         nix fmt
         exec nix flake check --no-build "$@"
@@ -57,13 +94,18 @@
       # 3. Write Flake Only: ksvnh --wf
       if [[ "''${1:-}" == "--wf" ]]; then
         shift
-        exec nix run .#write-flake "$@"
+        if [[ $# -gt 0 ]]; then
+          nix run .#write-flake "$@"
+          exec nix flake lock
+        fi
+        sync_flake
+        exit 0
       fi
 
       # 4. VM: ksvnh --vm
       if [[ "''${1:-}" == "--vm" ]]; then
         shift
-        nix run .#write-flake
+        sync_flake
         sync_jj_metadata
         exec nix run ".#nixosConfigurations.$(hostname).config.system.build.vm" "$@"
       fi
@@ -102,20 +144,13 @@
         exec nix store optimise
       fi
 
-      # 7. Flake Update: ksvnh -u <switch|boot|test|build|dry-activate>
-      if [[ "''${1:-}" =~ ^(-u|--update)$ ]]; then
-        shift
-        nix run .#write-flake
-        nix flake update
-      fi
-
       # Always sync flake
-      nix run .#write-flake
+      sync_flake
 
       # Sync Jujutsu metadata tag after update & write-flake, right before build
       sync_jj_metadata
 
-      # 8. nh OS Action (explicit action required)
+      # 7. nh OS Action (explicit action required)
       if [[ $# -gt 0 ]]; then
         action="$1"
         shift
@@ -134,6 +169,67 @@
     '';
   in {
     packages.ksvnh = ksvnh;
+
+    checks.ksvnh = pkgs.runCommand "ksvnh-check" {} ''
+      set -euo pipefail
+      mkdir -p "$TMPDIR/bin" "$TMPDIR/work"
+      cd "$TMPDIR/work"
+
+      cat > "$TMPDIR/bin/nix" << 'EOF'
+      #!${pkgs.bash}/bin/bash
+      echo "nix $*" >> "$LOG"
+      EOF
+      cat > "$TMPDIR/bin/nh" << 'EOF'
+      #!${pkgs.bash}/bin/bash
+      echo "nh $*" >> "$LOG"
+      EOF
+      chmod +x "$TMPDIR/bin/nix" "$TMPDIR/bin/nh"
+      export PATH="$TMPDIR/bin:$PATH"
+
+      run_case() {
+        local name="$1"; shift
+        export LOG="$TMPDIR/$name.log"
+        : > "$LOG"
+        ${ksvnh}/bin/ksvnh "$@"
+      }
+
+      run_case boot_u boot -u
+      diff -u - "$TMPDIR/boot_u.log" << 'EOF'
+      nix flake update
+      nix run .#write-flake
+      nix flake lock
+      nh os boot -a
+      EOF
+
+      run_case update_check -u -c
+      diff -u - "$TMPDIR/update_check.log" << 'EOF'
+      nix flake update
+      nix run .#write-flake
+      nix flake lock
+      nix fmt
+      nix flake check
+      EOF
+
+      run_case passthrough boot -- -u
+      diff -u - "$TMPDIR/passthrough.log" << 'EOF'
+      nix run .#write-flake
+      nix flake lock
+      nh os boot -a -- -u
+      EOF
+
+      run_case wf --wf
+      diff -u - "$TMPDIR/wf.log" << 'EOF'
+      nix run .#write-flake
+      nix flake lock
+      EOF
+
+      if ${ksvnh}/bin/ksvnh boot -U multiverse 2>/dev/null; then
+        echo "Expected -U to fail" >&2
+        exit 1
+      fi
+
+      touch "$out"
+    '';
 
     apps.ksvnh = {
       type = "app";
