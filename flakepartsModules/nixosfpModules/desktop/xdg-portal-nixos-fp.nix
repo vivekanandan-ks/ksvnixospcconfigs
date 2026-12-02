@@ -46,7 +46,9 @@ _: {
 
       # Ensure AT-SPI accessibility bus starts before xdg-desktop-portal-gtk so GTK connects instantly
       # without timing out or freezing the desktop during login, preserving full screen reader/zoom support.
+      # Disable NixOS defaultPath so portal services keep the session PATH and resolve relative Exec=/TryExec= .desktop entries.
       systemd.user.services.xdg-desktop-portal-gtk = {
+        enableDefaultPath = false;
         after = ["at-spi-dbus-bus.service"];
         wants = ["at-spi-dbus-bus.service"];
         serviceConfig = {
@@ -55,6 +57,7 @@ _: {
       };
 
       systemd.user.services.xdg-desktop-portal = {
+        enableDefaultPath = false;
         serviceConfig = {
           TimeoutStartSec = "60s";
         };
