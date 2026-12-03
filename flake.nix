@@ -263,7 +263,7 @@
       };
     };
     nixpkgs = {
-      url = "github:nixos/nixpkgs/e713fda5ec9fad59317d86214b1ee646a11896ea";
+      url = "github:nixos/nixpkgs/c555305170f8bdcc9d420912c04cdf3d6d61d08c";
     };
     nur = {
       url = "github:nix-community/NUR";
