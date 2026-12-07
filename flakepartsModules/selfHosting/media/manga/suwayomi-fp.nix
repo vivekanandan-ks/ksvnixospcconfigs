@@ -2,40 +2,99 @@
   inputs,
   lib,
   ...
-}: {
-  flake.nixosModules.selfHosting = {pkgs, ...}: let
-    port = 4567;
-    extensionStoreUrl = "https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.json";
+}: let
+  port = 4567;
+  # Flame Comics omitted: upstream domain redirects to Discord
+  extensionIds = [
+    "eu.kanade.tachiyomi.extension.all.mangadex"
+    "eu.kanade.tachiyomi.extension.en.mangakakalot"
+    "eu.kanade.tachiyomi.extension.en.asurascans"
+    "eu.kanade.tachiyomi.extension.all.mangafire"
+  ];
 
-    # Declarative extension packages (resolved at service runtime from extensionStoreUrl)
-    mangaExtensions = [
-      # 1. MangaDex
-      {
-        name = "MangaDex";
-        pkgName = "eu.kanade.tachiyomi.extension.all.mangadex";
-      }
-      # 2. Mangakakalot
-      {
-        name = "Mangakakalot";
-        pkgName = "eu.kanade.tachiyomi.extension.en.mangakakalot";
-      }
-      # 3. Asura Scans
-      {
-        name = "Asura Scans";
-        pkgName = "eu.kanade.tachiyomi.extension.en.asurascans";
-      }
-      # 4. Flame Comics (temporarily disabled: upstream flamecomics.xyz domain migrated/redirects to Discord)
-      # {
-      #   name = "Flame Comics";
-      #   pkgName = "eu.kanade.tachiyomi.extension.en.flamecomics";
-      # }
-      # 5. MangaFire
-      {
-        name = "MangaFire";
-        pkgName = "eu.kanade.tachiyomi.extension.all.mangafire";
-      }
-    ];
-  in
+  mkPreloadScript = pkgs:
+    pkgs.writeShellApplication {
+      name = "suwayomi-preload-extensions";
+      runtimeInputs = [
+        pkgs.curl
+        pkgs.jq
+      ];
+      text = ''
+        url="http://127.0.0.1:${toString port}"
+
+        gql() {
+          local payload resp
+          payload=$(jq -nc --arg q "$1" '{query: $q}')
+          resp=$(curl -sf -X POST -H "Content-Type: application/json" -d "$payload" "$url/api/graphql") || return 1
+          if ! jq -e '(.errors // []) | length == 0' >/dev/null <<<"$resp"; then
+            echo "GraphQL error: $resp" >&2
+            return 1
+          fi
+        }
+
+        # Match 360s systemd TimeoutStartSec while waiting for JVM startup
+        curl -sf --retry 360 --retry-delay 1 --retry-all-errors "$url/api/v1/meta" >/dev/null
+
+        # Declaratively enforce Download Ahead (Auto download while reading = OFF / 0)
+        gql 'mutation { setGlobalMeta(input: { meta: { key: "webUI_downloadAheadLimit", value: "0" } }) { clientMutationId } }'
+
+        # Refresh store catalog first so updateExtensions detects missing/outdated extensions
+        if ! gql 'mutation { fetchExtensions(input: {}) { clientMutationId } }' \
+          || ! gql 'mutation { updateExtensions(input: { ids: ${builtins.toJSON extensionIds}, patch: { install: true, update: true } }) { extensions { pkgName } } }'; then
+          echo "Warning: Extension sync failed (offline or upstream error); keeping existing extensions." >&2
+        fi
+      '';
+    };
+in {
+  perSystem = {pkgs, ...}: let
+    preload = mkPreloadScript pkgs;
+  in {
+    checks.suwayomi-preload-extensions =
+      pkgs.runCommand "suwayomi-preload-extensions-check" {
+        nativeBuildInputs = [
+          pkgs.bash
+          pkgs.coreutils
+          pkgs.gnugrep
+        ];
+      } ''
+        set -euo pipefail
+        mkdir -p "$TMPDIR/bin"
+        export LOG="$TMPDIR/curl.log"
+
+        substitute "${lib.getExe preload}" "$TMPDIR/bin/preload" \
+          --replace-fail "${lib.getBin pkgs.curl}/bin" "$TMPDIR/bin"
+        chmod +x "$TMPDIR/bin/preload"
+
+        cat > "$TMPDIR/bin/curl" << 'EOF'
+        #!${pkgs.bash}/bin/bash
+        set -euo pipefail
+        echo "$*" >> "$LOG"
+        [[ "$*" == *"/api/graphql"* ]] || exit 0
+        case "''${STUB_MODE:-ok}" in
+          meta_err) echo '{"errors":[{"message":"bad query"}]}' ;;
+          sync_err) [[ "$*" == *"fetchExtensions"* ]] && echo '{"errors":[{"message":"offline"}]}' || echo '{"data":{}}' ;;
+          *) echo '{"data":{}}' ;;
+        esac
+        EOF
+        chmod +x "$TMPDIR/bin/curl"
+
+        "$TMPDIR/bin/preload"
+        grep -q '/api/v1/meta' "$LOG"
+        grep -q 'setGlobalMeta' "$LOG"
+        grep -q 'fetchExtensions' "$LOG"
+        grep -q 'updateExtensions' "$LOG"
+        grep -q 'eu.kanade.tachiyomi.extension.en.mangakakalot' "$LOG"
+
+        ! STUB_MODE=meta_err "$TMPDIR/bin/preload" 2>/dev/null
+
+        STUB_MODE=sync_err "$TMPDIR/bin/preload" 2>"$TMPDIR/err.log"
+        grep -q 'Warning: Extension sync failed' "$TMPDIR/err.log"
+
+        touch "$out"
+      '';
+  };
+
+  flake.nixosModules.selfHosting = {pkgs, ...}:
     lib.mkIf (inputs ? nixflix) {
       # 1. Automated Manga & Manhwa Scraper / Downloader
       services.suwayomi-server = {
@@ -113,88 +172,13 @@
         description = "Declarative Suwayomi Manga/Manhwa Extension Provisioner";
         wantedBy = ["multi-user.target"];
         after = ["suwayomi-server.service" "network-online.target"];
-        wants = ["network-online.target"];
         requires = ["suwayomi-server.service"];
+        wants = ["network-online.target"];
         serviceConfig = {
           Type = "oneshot";
           RemainAfterExit = true;
           TimeoutStartSec = "360s";
-          ExecStart = pkgs.writeShellScript "suwayomi-preload-extensions" ''
-            set -euo pipefail
-
-            echo "Waiting for Suwayomi-Server API on localhost:${toString port}..."
-            SERVER_ONLINE=0
-            for i in $(seq 1 300); do
-              if ${pkgs.curl}/bin/curl -s -f http://127.0.0.1:${toString port}/api/v1/meta >/dev/null 2>&1; then
-                echo "Suwayomi-Server is online."
-                SERVER_ONLINE=1
-                break
-              fi
-              sleep 1
-            done
-
-            if [ "$SERVER_ONLINE" -eq 0 ]; then
-              echo "Suwayomi-Server API did not become ready within 300s. Skipping extension provisioning."
-              exit 1
-            fi
-
-            # Declaratively enforce Download Ahead (Auto download while reading = OFF / 0)
-            ${pkgs.curl}/bin/curl -s -X POST -H "Content-Type: application/json" \
-              -d '{"query":"mutation { setGlobalMeta(input: { meta: { key: \"webUI_downloadAheadLimit\", value: \"0\" } }) { clientMutationId } }"}' \
-              http://127.0.0.1:${toString port}/api/graphql >/dev/null 2>&1 || true
-
-            STATE_DIR="/var/lib/suwayomi-server"
-            TMP_DIR="$(${pkgs.coreutils}/bin/mktemp -d)"
-            trap '${pkgs.coreutils}/bin/rm -rf "$TMP_DIR"' EXIT
-
-            INDEX_FILE="$TMP_DIR/index.json"
-            if ! ${pkgs.curl}/bin/curl -fsSL --retry 3 --max-time 30 -o "$INDEX_FILE" "${extensionStoreUrl}"; then
-              echo "Warning: Could not fetch extension index from ${extensionStoreUrl}. Skipping extension provisioning."
-              exit 0
-            fi
-
-            provision_extension() {
-              local NAME="$1"
-              local PKG_NAME="$2"
-              local MARKER="$STATE_DIR/.nix-ext-$PKG_NAME"
-
-              local EXT_META EXT_VER EXT_URL
-              EXT_META="$(${pkgs.jq}/bin/jq -r --arg pkg "$PKG_NAME" \
-                'limit(1; .extensionList.extensions[] | select(.packageName == $pkg)) | "\(.versionName)\t\(.resources.jarUrl)"' \
-                "$INDEX_FILE")"
-              IFS=$'\t' read -r EXT_VER EXT_URL <<< "$EXT_META"
-
-              if [ -z "$EXT_VER" ] || [ -z "$EXT_URL" ] || [ "$EXT_VER" = "null" ] || [ "$EXT_URL" = "null" ]; then
-                echo "Warning: Could not resolve $NAME ($PKG_NAME) from extension index. Skipping."
-                return 0
-              fi
-
-              if [ -f "$MARKER" ] && [ "$(cat "$MARKER" 2>/dev/null || true)" = "$EXT_VER" ]; then
-                echo "Extension $NAME (v$EXT_VER) is up-to-date. Skipping."
-                return 0
-              fi
-
-              echo "Provisioning extension: $NAME ($PKG_NAME v$EXT_VER)..."
-              local JAR_FILE="$TMP_DIR/$PKG_NAME.jar"
-              if ! ${pkgs.curl}/bin/curl -fsSL --retry 3 --max-time 120 -o "$JAR_FILE" "$EXT_URL"; then
-                echo "Warning: Failed to download $NAME from $EXT_URL."
-                return 0
-              fi
-
-              # Uninstall any existing/broken version only after new JAR downloads cleanly
-              ${pkgs.curl}/bin/curl -s "http://127.0.0.1:${toString port}/api/v1/extension/uninstall/$PKG_NAME" >/dev/null 2>&1 || true
-              if ${pkgs.curl}/bin/curl -s -f -X POST -F "file=@$JAR_FILE" http://127.0.0.1:${toString port}/api/v1/extension/install >/dev/null 2>&1; then
-                echo "$EXT_VER" > "$MARKER"
-                echo "Successfully installed $NAME (v$EXT_VER)."
-              else
-                echo "Warning: Failed to install $NAME."
-              fi
-            }
-
-            ${lib.concatMapStringsSep "\n" (ext: "provision_extension ${lib.escapeShellArg ext.name} ${lib.escapeShellArg ext.pkgName}") mangaExtensions}
-
-            echo "All declared Manga/Manhwa extensions provisioned successfully."
-          '';
+          ExecStart = lib.getExe (mkPreloadScript pkgs);
         };
       };
     };
