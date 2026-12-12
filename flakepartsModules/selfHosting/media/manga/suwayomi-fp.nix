@@ -5,58 +5,34 @@
 }: {
   flake.nixosModules.selfHosting = {pkgs, ...}: let
     port = 4567;
+    extensionStoreUrl = "https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.json";
 
-    # Declarative extension packages (Pre-compiled desktop JARs bypassing dex2jar)
+    # Declarative extension packages (resolved at service runtime from extensionStoreUrl)
     mangaExtensions = [
       # 1. MangaDex
       {
         name = "MangaDex";
         pkgName = "eu.kanade.tachiyomi.extension.all.mangadex";
-        file = pkgs.fetchurl {
-          name = "tachiyomi-all.mangadex-v1.6.5.jar";
-          url = "https://github.com/keiyoushi/extensions/releases/download/b4f9106-0/tachiyomi-all.mangadex-v1.6.5.jar";
-          hash = "sha256-X2Cj0iwZkWHngqihTf0veDeg/oikUhfUB6pFaTYbuU0=";
-        };
       }
       # 2. Mangakakalot
       {
         name = "Mangakakalot";
         pkgName = "eu.kanade.tachiyomi.extension.en.mangakakalot";
-        file = pkgs.fetchurl {
-          name = "tachiyomi-en.mangakakalot-v1.6.31.jar";
-          url = "https://github.com/keiyoushi/extensions/releases/download/5244cf4/tachiyomi-en.mangakakalot-v1.6.31.jar";
-          hash = "sha256-ZMMKJBsvbg6Vl1JTZZnL7afizFOAaDIRJ2v69hwCLhc=";
-        };
       }
       # 3. Asura Scans
       {
         name = "Asura Scans";
         pkgName = "eu.kanade.tachiyomi.extension.en.asurascans";
-        file = pkgs.fetchurl {
-          name = "tachiyomi-en.asurascans-v1.6.72.jar";
-          url = "https://github.com/keiyoushi/extensions/releases/download/b4f9106-0/tachiyomi-en.asurascans-v1.6.72.jar";
-          hash = "sha256-gkGjTwEgDpwP5ciYHBiY2N4Si34/5rH9Mm/LewqNuH8=";
-        };
       }
       # 4. Flame Comics (temporarily disabled: upstream flamecomics.xyz domain migrated/redirects to Discord)
       # {
       #   name = "Flame Comics";
       #   pkgName = "eu.kanade.tachiyomi.extension.en.flamecomics";
-      #   file = pkgs.fetchurl {
-      #     name = "tachiyomi-en.flamecomics-v1.6.3.jar";
-      #     url = "https://github.com/keiyoushi/extensions/releases/download/eac81a2-0/tachiyomi-en.flamecomics-v1.6.3.jar";
-      #     hash = "sha256-E985zCBG0amBqUYgA0j+SFDtbn9noi80OP6w0mMu7Ow=";
-      #   };
       # }
       # 5. MangaFire
       {
         name = "MangaFire";
         pkgName = "eu.kanade.tachiyomi.extension.all.mangafire";
-        file = pkgs.fetchurl {
-          name = "tachiyomi-all.mangafire-v1.6.41.jar";
-          url = "https://github.com/keiyoushi/extensions/releases/download/5244cf4/tachiyomi-all.mangafire-v1.6.41.jar";
-          hash = "sha256-GVbqHM8PAOvHnuMm7MMr7GLocRefNmCxNqMgvoap87E=";
-        };
       }
     ];
   in
@@ -85,7 +61,7 @@
             systemTrayEnabled = false;
             initialOpenInBrowserEnabled = false;
             extensionStores = [
-              "https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.json"
+              extensionStoreUrl
             ];
             # Automated Cloudflare bypass via localhost FlareSolverr
             flareSolverrEnabled = true;
@@ -136,7 +112,8 @@
       systemd.services.suwayomi-preload-extensions = {
         description = "Declarative Suwayomi Manga/Manhwa Extension Provisioner";
         wantedBy = ["multi-user.target"];
-        after = ["suwayomi-server.service"];
+        after = ["suwayomi-server.service" "network-online.target"];
+        wants = ["network-online.target"];
         requires = ["suwayomi-server.service"];
         serviceConfig = {
           Type = "oneshot";
@@ -164,27 +141,57 @@
             # Declaratively enforce Download Ahead (Auto download while reading = OFF / 0)
             ${pkgs.curl}/bin/curl -s -X POST -H "Content-Type: application/json" \
               -d '{"query":"mutation { setGlobalMeta(input: { meta: { key: \"webUI_downloadAheadLimit\", value: \"0\" } }) { clientMutationId } }"}' \
-              http://127.0.0.1:4567/api/graphql >/dev/null 2>&1 || true
+              http://127.0.0.1:${toString port}/api/graphql >/dev/null 2>&1 || true
 
             STATE_DIR="/var/lib/suwayomi-server"
+            TMP_DIR="$(${pkgs.coreutils}/bin/mktemp -d)"
+            trap '${pkgs.coreutils}/bin/rm -rf "$TMP_DIR"' EXIT
 
-            ${lib.concatStringsSep "\n" (map (ext: ''
-                MARKER="$STATE_DIR/.nix-ext-${ext.pkgName}"
-                if [ -f "$MARKER" ] && [ "$(cat "$MARKER" 2>/dev/null)" = "${ext.file}" ]; then
-                  echo "Extension ${ext.name} is up-to-date. Skipping."
-                else
-                  echo "Provisioning extension: ${ext.name} (${ext.pkgName})..."
-                  # Uninstall any existing/broken version first
-                  ${pkgs.curl}/bin/curl -s "http://127.0.0.1:4567/api/v1/extension/uninstall/${ext.pkgName}" >/dev/null 2>&1 || true
-                  if ${pkgs.curl}/bin/curl -s -f -X POST -F "file=@${ext.file}" http://127.0.0.1:4567/api/v1/extension/install >/dev/null 2>&1; then
-                    echo "${ext.file}" > "$MARKER"
-                    echo "Successfully installed ${ext.name}."
-                  else
-                    echo "Warning: Failed to install ${ext.name}."
-                  fi
-                fi
-              '')
-              mangaExtensions)}
+            INDEX_FILE="$TMP_DIR/index.json"
+            if ! ${pkgs.curl}/bin/curl -fsSL --retry 3 --max-time 30 -o "$INDEX_FILE" "${extensionStoreUrl}"; then
+              echo "Warning: Could not fetch extension index from ${extensionStoreUrl}. Skipping extension provisioning."
+              exit 0
+            fi
+
+            provision_extension() {
+              local NAME="$1"
+              local PKG_NAME="$2"
+              local MARKER="$STATE_DIR/.nix-ext-$PKG_NAME"
+
+              local EXT_META EXT_VER EXT_URL
+              EXT_META="$(${pkgs.jq}/bin/jq -r --arg pkg "$PKG_NAME" \
+                'limit(1; .extensionList.extensions[] | select(.packageName == $pkg)) | "\(.versionName)\t\(.resources.jarUrl)"' \
+                "$INDEX_FILE")"
+              IFS=$'\t' read -r EXT_VER EXT_URL <<< "$EXT_META"
+
+              if [ -z "$EXT_VER" ] || [ -z "$EXT_URL" ] || [ "$EXT_VER" = "null" ] || [ "$EXT_URL" = "null" ]; then
+                echo "Warning: Could not resolve $NAME ($PKG_NAME) from extension index. Skipping."
+                return 0
+              fi
+
+              if [ -f "$MARKER" ] && [ "$(cat "$MARKER" 2>/dev/null || true)" = "$EXT_VER" ]; then
+                echo "Extension $NAME (v$EXT_VER) is up-to-date. Skipping."
+                return 0
+              fi
+
+              echo "Provisioning extension: $NAME ($PKG_NAME v$EXT_VER)..."
+              local JAR_FILE="$TMP_DIR/$PKG_NAME.jar"
+              if ! ${pkgs.curl}/bin/curl -fsSL --retry 3 --max-time 120 -o "$JAR_FILE" "$EXT_URL"; then
+                echo "Warning: Failed to download $NAME from $EXT_URL."
+                return 0
+              fi
+
+              # Uninstall any existing/broken version only after new JAR downloads cleanly
+              ${pkgs.curl}/bin/curl -s "http://127.0.0.1:${toString port}/api/v1/extension/uninstall/$PKG_NAME" >/dev/null 2>&1 || true
+              if ${pkgs.curl}/bin/curl -s -f -X POST -F "file=@$JAR_FILE" http://127.0.0.1:${toString port}/api/v1/extension/install >/dev/null 2>&1; then
+                echo "$EXT_VER" > "$MARKER"
+                echo "Successfully installed $NAME (v$EXT_VER)."
+              else
+                echo "Warning: Failed to install $NAME."
+              fi
+            }
+
+            ${lib.concatMapStringsSep "\n" (ext: "provision_extension ${lib.escapeShellArg ext.name} ${lib.escapeShellArg ext.pkgName}") mangaExtensions}
 
             echo "All declared Manga/Manhwa extensions provisioned successfully."
           '';
