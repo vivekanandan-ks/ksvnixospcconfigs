@@ -120,7 +120,7 @@ in {
             systemTrayEnabled = false;
             initialOpenInBrowserEnabled = false;
             extensionStores = [
-              extensionStoreUrl
+              "https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.json"
             ];
             # Automated Cloudflare bypass via localhost FlareSolverr
             flareSolverrEnabled = true;
