@@ -1,0 +1,10 @@
+--- a/Panel.qml
++++ b/Panel.qml
+@@ -65,7 +65,6 @@
+     ConfirmModal {
+         id: clearConfirmDialog
+         confirmButtonText: "Clear All"
+-        confirmButtonColor: Theme.primary
+         useOverlayLayer: true
+         allowStacking: true
+     }

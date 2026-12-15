@@ -170,7 +170,12 @@
         };
       };
       clipboardPlus = {
-        src = "${inputs.dms-plugins-dadangdut33}/ClipboardPlus";
+        src = pkgs.applyPatches {
+          name = "dms-plugin-clipboard-plus-patched";
+          src = "${inputs.dms-plugins-dadangdut33}/ClipboardPlus";
+          # shortcut: drop confirmButtonColor removed in DMS 2.1+, delete once Dadangdut33/dms-plugins#17 is fixed
+          patches = [./clipboard-plus-dms2.patch];
+        };
         enable = true;
       };
       systemMonitorPlus = {

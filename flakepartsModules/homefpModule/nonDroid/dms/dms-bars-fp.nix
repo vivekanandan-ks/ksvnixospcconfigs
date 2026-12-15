@@ -109,6 +109,11 @@ _: {
       }
       {
         enabled = true;
+        id = "clipboard";
+        overflowMode = "auto";
+      }
+      {
+        enabled = true;
         id = "dankKDEConnect";
         overflowMode = "always";
       }
