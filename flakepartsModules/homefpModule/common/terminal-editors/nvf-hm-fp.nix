@@ -8,7 +8,7 @@
   flake.homeModules.common.nvf = {pkgs-unstable, ...}: {
     #importing the nvf module
     imports = [
-      inputs.nvf.homeManagerModules.default
+      inputs.nvf.homeModules.default
     ];
 
     # nvf

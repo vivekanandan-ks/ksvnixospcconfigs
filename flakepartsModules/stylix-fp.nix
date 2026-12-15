@@ -112,6 +112,7 @@
 
         zed.enable = false;
         zen-browser.enable = false;
+        nvf.plugin = "mini-base16"; # Avoid upstream stylix's deprecated lualine.theme option
 
         /*
           bat.enable = true;
