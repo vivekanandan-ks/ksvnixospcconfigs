@@ -44,6 +44,8 @@
     dmsExtraPackages = [pkgs.ffmpeg-headless];
 
     # 3. DMS session overrides
+    programs.dank-material-shell.settings.pauseVideoWallpaperOnBattery = false;
+
     programs.dank-material-shell.session = {
       # Global default: any screen not explicitly in monitorWallpapers (i.e. every physical screen) uses video
       wallpaperPath = lib.mkForce "${videoFolder}/${defaultVideo}";

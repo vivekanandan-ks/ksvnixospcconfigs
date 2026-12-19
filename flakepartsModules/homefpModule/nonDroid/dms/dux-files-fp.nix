@@ -33,6 +33,7 @@
         searchHidden = true;
         networkThumbnails = true;
         showSystemPartitions = true;
+        showNetworkSidebar = true;
         openLocationIn = "tab";
         blurEnabled = true;
         floatingWindowTransparency = 0.50;

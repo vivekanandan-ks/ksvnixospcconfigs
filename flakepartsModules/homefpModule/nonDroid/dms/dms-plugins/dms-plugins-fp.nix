@@ -45,10 +45,6 @@
     #   url = "github:JDKamalakar/DMS-DNS_Switcher";
     #   flake = false;
     # };
-    dms-plugin-take-a-break = {
-      url = "github:hthienloc/dms-take-a-break";
-      flake = false;
-    };
     # dms-plugin-music-theme = {
     #   url = "github:felipeadeildo/dms-music-theme";
     #   flake = false;
@@ -72,7 +68,7 @@
 
     # Plugin Collections (Monorepos)
     dms-plugins-avengemedia = {
-      url = "github:AvengeMedia/dms-plugins";
+      url = "github:duxlabs-dev/dux-plugins";
       flake = false;
     };
     dms-plugins-dadangdut33 = {
@@ -136,13 +132,6 @@
       #     showIpAddress = "false";
       #   };
       # };
-      takeABreak = {
-        src = inputs.dms-plugin-take-a-break;
-        settings = {
-          overlayOpacity = 50;
-          preWarningOpacity = 75;
-        };
-      };
       # musicTheme.src = inputs.dms-plugin-music-theme;
       ambientSound.src = inputs.dms-plugin-ambient-sound;
       storageMonitor.src = inputs.dms-plugin-storage-monitor;
@@ -210,7 +199,6 @@
     dmsExtraPackages = [
       pkgs.socat
       pkgs.udisks2
-      # pkgs.ffmpeg # Uncomment when ready to use DMS 2.1 video wallpapers
     ];
   };
 }

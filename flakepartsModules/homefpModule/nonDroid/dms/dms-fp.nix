@@ -7,6 +7,11 @@
     dms-shell.url = "github:duxlabs-dev/dux-shell/stable";
   };
 
+  flake-file.nixConfig = {
+    extra-substituters = ["https://nix-cache.duxlabs.dev"];
+    extra-trusted-public-keys = ["dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0="];
+  };
+
   flake.homeModules.nonDroid.dms = {
     config,
     lib,
@@ -62,7 +67,7 @@
       enableSystemMonitoring = true;
       enableDynamicTheming = true;
       enableVPN = false;
-      enableCalendarEvents = true;
+      enableCalendarEvents = false; # CalendarService auto-uses dcal without khal
 
       session =
         lib.recursiveUpdate

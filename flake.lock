@@ -233,17 +233,17 @@
     "dank-calendar": {
       "inputs": {
         "dank-qml-common": "dank-qml-common",
-        "dux-qt-base": "dux-qt-base",
+        "dux-qt-runtime": "dux-qt-runtime",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1796271528,
-        "narHash": "sha256-bo25PoNsZlJ9VNd9cKgvuk4prJ5K7gR14oIna/hibxY=",
+        "lastModified": 1797625096,
+        "narHash": "sha256-Z3ENkaN+Dcu0LVrnu02YYhv+ZZA9iKkl30jd+u+RUAU=",
         "owner": "duxlabs-dev",
         "repo": "dux-calendar",
-        "rev": "ea854431d04ef9b81e48e3909c451e2600590e7e",
+        "rev": "62ec7023de1cbff32599b766366b00d318737f57",
         "type": "github"
       },
       "original": {
@@ -255,11 +255,11 @@
     "dank-qml-common": {
       "flake": false,
       "locked": {
-        "lastModified": 1796265944,
-        "narHash": "sha256-0o5UPXYgpc6/eJxk4KyLmEVaKO9x36ClacrPNNG3HSU=",
+        "lastModified": 1797621214,
+        "narHash": "sha256-83b/9FNZjseoJp8Ova+v8dOrYs/T1B1F62QPe3VaFnE=",
         "owner": "duxlabs-dev",
         "repo": "dux-qml-common",
-        "rev": "9f8b07877a5e105ba6939cb529044c2b81721adf",
+        "rev": "e34fbea8972dfa64049ffc4cfd009d94cde0ee9e",
         "type": "github"
       },
       "original": {
@@ -271,11 +271,11 @@
     "dank-qml-common_2": {
       "flake": false,
       "locked": {
-        "lastModified": 1794150008,
-        "narHash": "sha256-04v9TZkFikV738/IQCqDqGj+ejT8R6/uwrsatDVlHdo=",
+        "lastModified": 1797621214,
+        "narHash": "sha256-83b/9FNZjseoJp8Ova+v8dOrYs/T1B1F62QPe3VaFnE=",
         "owner": "duxlabs-dev",
         "repo": "dux-qml-common",
-        "rev": "0877466a25b8e191a865bf75d0e500de6351ae04",
+        "rev": "e34fbea8972dfa64049ffc4cfd009d94cde0ee9e",
         "type": "github"
       },
       "original": {
@@ -287,11 +287,27 @@
     "dank-qml-common_3": {
       "flake": false,
       "locked": {
-        "lastModified": 1796265944,
-        "narHash": "sha256-0o5UPXYgpc6/eJxk4KyLmEVaKO9x36ClacrPNNG3HSU=",
+        "lastModified": 1797621214,
+        "narHash": "sha256-83b/9FNZjseoJp8Ova+v8dOrYs/T1B1F62QPe3VaFnE=",
         "owner": "duxlabs-dev",
         "repo": "dux-qml-common",
-        "rev": "9f8b07877a5e105ba6939cb529044c2b81721adf",
+        "rev": "e34fbea8972dfa64049ffc4cfd009d94cde0ee9e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "duxlabs-dev",
+        "repo": "dux-qml-common",
+        "type": "github"
+      }
+    },
+    "dank-qml-common_4": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797621214,
+        "narHash": "sha256-83b/9FNZjseoJp8Ova+v8dOrYs/T1B1F62QPe3VaFnE=",
+        "owner": "duxlabs-dev",
+        "repo": "dux-qml-common",
+        "rev": "e34fbea8972dfa64049ffc4cfd009d94cde0ee9e",
         "type": "github"
       },
       "original": {
@@ -569,22 +585,6 @@
         "type": "github"
       }
     },
-    "dms-plugin-screencapture-toolbar": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795528559,
-        "narHash": "sha256-2flUbgZUcbGgDy+EVTCIVh2QHdCrs+gjs0pPV4C/geg=",
-        "owner": "JDKamalakar",
-        "repo": "DMS-ScreenCapture_Toolbar",
-        "rev": "7b995fda27d87696816bc30e455b6f1a36086ab9",
-        "type": "github"
-      },
-      "original": {
-        "owner": "JDKamalakar",
-        "repo": "DMS-ScreenCapture_Toolbar",
-        "type": "github"
-      }
-    },
     "dms-plugin-screencast-picker": {
       "flake": false,
       "locked": {
@@ -649,22 +649,6 @@
         "type": "github"
       }
     },
-    "dms-plugin-take-a-break": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1789395562,
-        "narHash": "sha256-h50O0LRjtI7fGzgtZzx5OLVsI5cd1mJQ5NjjSQlPc7E=",
-        "owner": "hthienloc",
-        "repo": "dms-take-a-break",
-        "rev": "a35c114f364cd02f7500dbdf9caa145ee1520364",
-        "type": "github"
-      },
-      "original": {
-        "owner": "hthienloc",
-        "repo": "dms-take-a-break",
-        "type": "github"
-      }
-    },
     "dms-plugin-wallpaper-carousel": {
       "flake": false,
       "locked": {
@@ -684,16 +668,16 @@
     "dms-plugins-avengemedia": {
       "flake": false,
       "locked": {
-        "lastModified": 1796138016,
-        "narHash": "sha256-xdrjkkaByuyUFypgMLKdKs+9y0RdzqI1JTeUnx1lqp4=",
-        "owner": "AvengeMedia",
-        "repo": "dms-plugins",
-        "rev": "f1a7714d97cca1da09d08ab488499a8d8a23794c",
+        "lastModified": 1797472453,
+        "narHash": "sha256-Dt9dlYWm8hUNk3sjxQwHkD8UAAuJ5HXRviXrUtyhgW4=",
+        "owner": "duxlabs-dev",
+        "repo": "dux-plugins",
+        "rev": "8721d2b15303006a670d24ea4f92d50bf601260c",
         "type": "github"
       },
       "original": {
-        "owner": "AvengeMedia",
-        "repo": "dms-plugins",
+        "owner": "duxlabs-dev",
+        "repo": "dux-plugins",
         "type": "github"
       }
     },
@@ -764,17 +748,18 @@
     "dms-shell": {
       "inputs": {
         "dank-qml-common": "dank-qml-common_2",
+        "dux-qt-runtime": "dux-qt-runtime_2",
         "flake-compat": "flake-compat_2",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1794152448,
-        "narHash": "sha256-D8Ps69xp345EKBDqgznn5kDeb2UEOtNX5+wChMKGBDo=",
+        "lastModified": 1797622960,
+        "narHash": "sha256-fZ/ghRDW7DhYP9y4jI8hvlNP8E4q0AAnp2XG+VDycrc=",
         "owner": "duxlabs-dev",
         "repo": "dux-shell",
-        "rev": "43255a46ea01e9d0de1fe8ce9897c0d71566b2a8",
+        "rev": "52f8e6d44ec9b71078787df55e31fa548709e003",
         "type": "github"
       },
       "original": {
@@ -784,20 +769,42 @@
         "type": "github"
       }
     },
-    "dux-files": {
+    "dux-edit": {
       "inputs": {
         "dank-qml-common": "dank-qml-common_3",
-        "dux-qt-base": "dux-qt-base_2",
+        "dux-qt-runtime": "dux-qt-runtime_3",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1796282489,
-        "narHash": "sha256-Z2QeGxQ4H9NlnH8cjSEE7oGhBh8/UAhZG6aVH4GNU6Q=",
+        "lastModified": 1797621897,
+        "narHash": "sha256-RZdQgyCJkObnyvdhkCJ19TuC3haja9qOvICrj1ZV0ec=",
+        "owner": "duxlabs-dev",
+        "repo": "dux-edit",
+        "rev": "99ce298731d0c50674e22ae4df80cbb31148b523",
+        "type": "github"
+      },
+      "original": {
+        "owner": "duxlabs-dev",
+        "repo": "dux-edit",
+        "type": "github"
+      }
+    },
+    "dux-files": {
+      "inputs": {
+        "dank-qml-common": "dank-qml-common_4",
+        "dux-qt-runtime": "dux-qt-runtime_4",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797621805,
+        "narHash": "sha256-7Kqyb1N2CHNjeUNijeqYQCe9yOE8hK4ctcUl9hKI+VA=",
         "owner": "duxlabs-dev",
         "repo": "dux-files",
-        "rev": "2a0e6bc7ff547bbbeae84b52a0ed299ab695d4ee",
+        "rev": "e3b9ec6f1caabe19a261daa4b4b96d4e6dd85b4a",
         "type": "github"
       },
       "original": {
@@ -806,7 +813,7 @@
         "type": "github"
       }
     },
-    "dux-qt-base": {
+    "dux-qt-runtime": {
       "inputs": {
         "nixpkgs": [
           "dank-calendar",
@@ -814,20 +821,62 @@
         ]
       },
       "locked": {
-        "lastModified": 1795538649,
-        "narHash": "sha256-3UpeTixe9NFABM3NA/Y6tU+0GwZn706++27PkrH6S3o=",
+        "lastModified": 1797619750,
+        "narHash": "sha256-w+eztNcsSCuPS1Zor888fNmAzJFiDrggnbywvWqXKis=",
         "owner": "duxlabs-dev",
-        "repo": "dux-qt-base",
-        "rev": "1f768a313e9813e505e17d9436403fdcbce02c64",
+        "repo": "dux-qt-runtime",
+        "rev": "9883f70c5fd83c87b28cca1fe8d2cac20cf876e6",
         "type": "github"
       },
       "original": {
         "owner": "duxlabs-dev",
-        "repo": "dux-qt-base",
+        "repo": "dux-qt-runtime",
         "type": "github"
       }
     },
-    "dux-qt-base_2": {
+    "dux-qt-runtime_2": {
+      "inputs": {
+        "nixpkgs": [
+          "dms-shell",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797621930,
+        "narHash": "sha256-ga7RRl7UNim7U1njkKj+go7AUKtOcBIGhhi5tOse1xA=",
+        "owner": "duxlabs-dev",
+        "repo": "dux-qt-runtime",
+        "rev": "f87837a7af6e4307d8e806c6887276d23563dd79",
+        "type": "github"
+      },
+      "original": {
+        "owner": "duxlabs-dev",
+        "repo": "dux-qt-runtime",
+        "type": "github"
+      }
+    },
+    "dux-qt-runtime_3": {
+      "inputs": {
+        "nixpkgs": [
+          "dux-edit",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797619750,
+        "narHash": "sha256-w+eztNcsSCuPS1Zor888fNmAzJFiDrggnbywvWqXKis=",
+        "owner": "duxlabs-dev",
+        "repo": "dux-qt-runtime",
+        "rev": "9883f70c5fd83c87b28cca1fe8d2cac20cf876e6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "duxlabs-dev",
+        "repo": "dux-qt-runtime",
+        "type": "github"
+      }
+    },
+    "dux-qt-runtime_4": {
       "inputs": {
         "nixpkgs": [
           "dux-files",
@@ -835,16 +884,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796012303,
-        "narHash": "sha256-Qw9Bq2wvHm9avPg/DOFlAi5w12wpe0rfq6307LZf72k=",
+        "lastModified": 1797619750,
+        "narHash": "sha256-w+eztNcsSCuPS1Zor888fNmAzJFiDrggnbywvWqXKis=",
         "owner": "duxlabs-dev",
-        "repo": "dux-qt-base",
-        "rev": "f6514dfab2bdeb4d71e53f70431af3f55288e9de",
+        "repo": "dux-qt-runtime",
+        "rev": "9883f70c5fd83c87b28cca1fe8d2cac20cf876e6",
         "type": "github"
       },
       "original": {
         "owner": "duxlabs-dev",
-        "repo": "dux-qt-base",
+        "repo": "dux-qt-runtime",
         "type": "github"
       }
     },
@@ -1818,12 +1867,10 @@
         "dms-plugin-orbit-bluetooth": "dms-plugin-orbit-bluetooth",
         "dms-plugin-sands": "dms-plugin-sands",
         "dms-plugin-scratchpad-helper": "dms-plugin-scratchpad-helper",
-        "dms-plugin-screencapture-toolbar": "dms-plugin-screencapture-toolbar",
         "dms-plugin-screencast-picker": "dms-plugin-screencast-picker",
         "dms-plugin-screenkey": "dms-plugin-screenkey",
         "dms-plugin-stickynotes": "dms-plugin-stickynotes",
         "dms-plugin-storage-monitor": "dms-plugin-storage-monitor",
-        "dms-plugin-take-a-break": "dms-plugin-take-a-break",
         "dms-plugin-wallpaper-carousel": "dms-plugin-wallpaper-carousel",
         "dms-plugins-avengemedia": "dms-plugins-avengemedia",
         "dms-plugins-conava": "dms-plugins-conava",
@@ -1831,6 +1878,7 @@
         "dms-plugins-hthienloc": "dms-plugins-hthienloc",
         "dms-plugins-sitolam": "dms-plugins-sitolam",
         "dms-shell": "dms-shell",
+        "dux-edit": "dux-edit",
         "dux-files": "dux-files",
         "fast-nix-gc": "fast-nix-gc",
         "fips": "fips",

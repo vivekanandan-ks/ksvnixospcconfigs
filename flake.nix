@@ -24,6 +24,7 @@
       "https://cache.thalheim.io"
       "https://install.determinate.systems"
       "https://wvhulle.cachix.org"
+      "https://nix-cache.duxlabs.dev"
       "https://devenv.cachix.org"
     ];
     extra-trusted-public-keys = [
@@ -37,6 +38,7 @@
       "determinate.systems:2f5mBvfSEjPpdnsbvY+JnsrWvSAUVM+HxFpYr0WXB44="
       "cache.flakehub.com-3:hJuILl5sVK4iKm86JzgdXW12Y2Hwd5G07qKtHTOcDCM="
       "wvhulle.cachix.org-1:heXx8DZMiRsKUx6l1TxNoF+Nmtmz66QEdsonQzc1ir0="
+      "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0="
       "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw="
     ];
     max-jobs = 2;
@@ -122,10 +124,6 @@
       url = "github:fluxwrk/dms-scratchpad-helper";
       flake = false;
     };
-    dms-plugin-screencapture-toolbar = {
-      url = "github:JDKamalakar/DMS-ScreenCapture_Toolbar";
-      flake = false;
-    };
     dms-plugin-screencast-picker = {
       url = "github:psyreactor/dms-screencastPicker";
       flake = false;
@@ -142,16 +140,12 @@
       url = "github:YoungJurry/dms-storage-monitor";
       flake = false;
     };
-    dms-plugin-take-a-break = {
-      url = "github:hthienloc/dms-take-a-break";
-      flake = false;
-    };
     dms-plugin-wallpaper-carousel = {
       url = "github:motor-dev/wallpaperCarousel";
       flake = false;
     };
     dms-plugins-avengemedia = {
-      url = "github:AvengeMedia/dms-plugins";
+      url = "github:duxlabs-dev/dux-plugins";
       flake = false;
     };
     dms-plugins-conava = {
@@ -172,6 +166,10 @@
     };
     dms-shell = {
       url = "github:duxlabs-dev/dux-shell/stable";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    dux-edit = {
+      url = "github:duxlabs-dev/dux-edit";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     dux-files = {

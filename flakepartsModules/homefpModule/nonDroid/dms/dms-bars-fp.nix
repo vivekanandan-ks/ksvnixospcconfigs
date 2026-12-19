@@ -33,15 +33,18 @@ _: {
       "capsLockIndicator"
       {
         enabled = true;
-        id = "cpuUsage";
-        minimumWidth = false;
-      }
-      {
-        enabled = true;
-        id = "memUsage";
-        minimumWidth = false;
-        showInGb = false;
-        showSwap = true;
+        id = "sysmon";
+        metrics = [
+          {
+            device = "cpu";
+            vals = ["usage"];
+          }
+          {
+            device = "memory";
+            vals = ["used" "swap"];
+          }
+        ];
+        popout = "processes";
       }
       "simpleAudioControl"
       {
@@ -144,7 +147,7 @@ _: {
         attachToScreenEdge = false;
         autoHide = false;
         barInsetPadding = 0;
-        batteryColorMode = "theme";
+        batteryColorMode = "lowcharging";
         borderEnabled = false;
         bottomGap = 0;
         clickThrough = false;

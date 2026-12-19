@@ -12,7 +12,6 @@ This directory houses the declarative configuration for **DankMaterialShell (DMS
 | **`SUPER + grave` (`~`)** | Toggle Scratchpad Picker          | **`scratchpadHelper`**      | Visual window switcher & previews for MangoWM scratchpads  |
 | **`SUPER + c`**           | Toggle DankCalendar               | **`dankcalendar` / `dcal`** | Toggles calendar window (`dcalUpcoming` on bar)            |
 | **`SUPER + ALT + b`**     | Toggle Battery Charge Limit       | **`batteryChargeControl`**  | Toggles 60% conservation mode vs 100% full charge          |
-| **`SUPER + ALT + c`**     | Toggle Screen Capture Toolbar     | **`screenCaptureToolbar`**  | Floating pill toolbar with photo, video, and audio capture |
 | **`SUPER + ALT + k`**     | Toggle Screenkey Overlay          | **`screenkey`**             | On-screen visualizer for keyboard shortcuts & mouse clicks |
 | **`SUPER + SHIFT + R`**   | Toggle Screen Recording (Portal)  | **`screenRecorderLH`**      | Opens Wayland Portal dialog to record screen or window     |
 | **`SUPER + ALT + R`**     | Toggle Screen Recording (Portal)  | **`screenRecorderLH`**      | Alternative binding for screen recording                   |
@@ -65,7 +64,7 @@ Configured in `dms-settings.json` under `controlCenterWidgets`:
 - **Row 2**: `brightnessSlider` (50%), `darkMode` (25%), `nightMode` (25%)
 - **Row 3**: `audioOutput` (50%), `audioInput` (50%)
 - **Row 4**: `idleInhibitor` (25%), `doNotDisturb` (25%), `battery` (25%), `plugin_screenkey` (25%)
-- **Row 5**: `diskUsage` (25%), `plugin_batteryChargeControl` (25%), `plugin_dankKDEConnect` (25%), `plugin_takeABreak` (25%)
+- **Row 5**: `diskUsage` (25%), `plugin_batteryChargeControl` (25%), `plugin_dankKDEConnect` (25%)
 
 ---
 
@@ -73,7 +72,6 @@ Configured in `dms-settings.json` under `controlCenterWidgets`:
 
 <!-- - **`musicTheme`**: Dynamically retints system theme colors (GTK, Qt, terminals) from currently playing album art via Matugen; automatically reverts to wallpaper colors when music stops. -->
 
-- **`takeABreak`**: Scheduled 20-20-20 eye breaks and long rest reminders with pre-warning toasts and fullscreen break overlays (with smart gaming/fullscreen app suppression).
 - **`scratchpadHelper`**: Caches scratchpad window states and previews for MangoWM.
 - **`batteryOSD`**: Renders an animated Material You fluid wave popup whenever the charger is connected/disconnected or battery level reaches low threshold.
 - **`dankBatteryAlerts`**: System notifications for battery warning (50%) and critical (30%) states.
@@ -120,6 +118,5 @@ Dependencies are managed through the centralized `dmsExtraPackages` option defin
   - `ambientSound`: `pkgs.socat` (alongside `pkgs.mpv`)
   - `storageMonitor`: `pkgs.udisks2`
   - `screenRecorderLH`: `pkgs.gpu-screen-recorder`, `pkgs.slurp`, `pkgs.ffmpeg`, `pkgs.libnotify`
-  - `screenCaptureToolbar`: `pkgs.slurp`, `pkgs.grim`, `pkgs.gpu-screen-recorder`
   - `screenkey`: `pkgs.evtest`, `pkgs.libinput`
 - `dms-fp.nix` wraps the DMS binary's `$PATH` with all aggregated packages.

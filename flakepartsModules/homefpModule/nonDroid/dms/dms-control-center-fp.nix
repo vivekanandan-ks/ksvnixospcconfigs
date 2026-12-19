@@ -149,14 +149,6 @@ _: {
         row = 5;
         w = 2;
       }
-      {
-        col = 6;
-        enabled = true;
-        h = 1;
-        id = "plugin_takeABreak";
-        row = 5;
-        w = 2;
-      }
 
       # Row 7 & 8: Edit & Running Apps
       {

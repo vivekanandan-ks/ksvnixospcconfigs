@@ -4,7 +4,6 @@ _: {
       acLockTimeout = 1800;
       acMonitorTimeout = 300;
       acPostLockMonitorTimeout = 60;
-      animationDuration = 750;
       audioShowStreamDevices = true;
       barElevationEnabled = false;
       batteryLockTimeout = 1800;
@@ -32,8 +31,9 @@ _: {
       clipboardVisibleEntryActions = ["pin" "edit" "delete" "copy" "paste"];
       clockDateFormat = "ddd MMM d";
       clockFormat = "24h";
-      configVersion = 42;
+      configVersion = 52;
       connectedFrameBarStyleBackups = {};
+      controlCenterColumns = 8; # keeps 8-col integer grid (2.2 defaults to 7)
       currentThemeCategory = "dynamic";
       currentThemeName = "dynamic";
       cursorSettings = {
@@ -71,9 +71,6 @@ _: {
           date = true;
           numbers = true;
           seconds = true;
-        };
-        disk = {
-          io = true;
         };
         media = {
           albumArtBackdrop = true;
@@ -231,6 +228,7 @@ _: {
           middleClickAction = "launch";
           mode = "compact";
           name = "Right Dock";
+          notch = true;
           openOnOverview = false;
           order = [];
           position = 3;
@@ -556,8 +554,8 @@ _: {
       modalElevationEnabled = false;
       monoFontFamily = "DejaVu Sans Mono";
       motionEffect = 1;
+      motionDuration = 3; # M3 step 3 = 750ms
       muxType = "zellij";
-      notificationAnimationDuration = 400;
       notificationPopupShadowEnabled = false;
       notificationShowTimeoutBar = true;
       osdAlwaysShowValue = true;
@@ -601,6 +599,7 @@ _: {
           id = "metno";
         }
       ];
+      wellbeingBreaksEnabled = true;
       widgetBackgroundColor = "sc";
       widgetColorMode = "default";
       windSpeedUnit = "ms";
