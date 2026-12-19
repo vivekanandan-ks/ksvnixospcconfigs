@@ -41,9 +41,7 @@ Defined in `dms-bottom-bar-fp.nix`:
 
 - **Left Section**:
   - **`focusedWindow`**: Application indicator in **Full Mode** (`[Icon] App Name • Window Title`).
-  - **`barDropdown`**: Collapsible panel for modular system widgets.
   - **`scratchpadHelper`**: Visual MangoWM scratchpad indicator and picker.
-  - **`ambientSound`**: Ambient focus sound generator with 24 audio loops (Right-click to mute).
 - **Center Section**:
   - **`cpuCoreLoad`**: Real-time per-core CPU load bars via native `DgopService`.
   - **`materialPlayer`**: Centralized music playback widget and album/track info.
@@ -115,7 +113,6 @@ Dependencies are managed through the centralized `dmsExtraPackages` option defin
 
 - Each plugin file declares its required packages:
   - `scratchpadHelper`: `pkgs.grim`
-  - `ambientSound`: `pkgs.socat` (alongside `pkgs.mpv`)
   - `storageMonitor`: `pkgs.udisks2`
   - `screenRecorderLH`: `pkgs.gpu-screen-recorder`, `pkgs.slurp`, `pkgs.ffmpeg`, `pkgs.libnotify`
   - `screenkey`: `pkgs.evtest`, `pkgs.libinput`

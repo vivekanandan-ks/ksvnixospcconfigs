@@ -76,10 +76,6 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    dms-plugin-ambient-sound = {
-      url = "github:hthienloc/dms-ambient-sound";
-      flake = false;
-    };
     dms-plugin-battery-osd = {
       url = "github:notsopreety/batteryOSD";
       flake = false;
@@ -96,12 +92,8 @@
       url = "github:NordicsSys/dankCleaner";
       flake = false;
     };
-    dms-plugin-hidden-bar = {
-      url = "github:hthienloc/dms-hidden-bar";
-      flake = false;
-    };
     dms-plugin-mangowm-layout-manager = {
-      url = "github:omarluq/DMSMangoWCLayoutManager";
+      url = "github:omarluq/DMSMangoWMLayoutManager";
       flake = false;
     };
     dms-plugin-modern-clock = {
@@ -122,10 +114,6 @@
     };
     dms-plugin-screencast-picker = {
       url = "github:psyreactor/dms-screencastPicker";
-      flake = false;
-    };
-    dms-plugin-screenkey = {
-      url = "github:hthienloc/dms-screenkey";
       flake = false;
     };
     dms-plugin-stickynotes = {
@@ -154,10 +142,6 @@
     };
     dms-plugins-hthienloc = {
       url = "github:hthienloc/dms-plugins";
-      flake = false;
-    };
-    dms-plugins-sitolam = {
-      url = "github:sitolam/dms-plugins";
       flake = false;
     };
     dms-shell = {

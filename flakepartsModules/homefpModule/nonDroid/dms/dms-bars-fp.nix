@@ -82,11 +82,6 @@ _: {
       }
       {
         enabled = true;
-        id = "ambientSound";
-        overflowMode = "always";
-      }
-      {
-        enabled = true;
         id = "storageMonitor";
         overflowMode = "always";
       }

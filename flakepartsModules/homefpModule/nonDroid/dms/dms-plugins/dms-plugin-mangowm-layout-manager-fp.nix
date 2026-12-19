@@ -1,7 +1,7 @@
 {inputs, ...}: {
   flake-file.inputs = {
     dms-plugin-mangowm-layout-manager = {
-      url = "github:omarluq/DMSMangoWCLayoutManager";
+      url = "github:omarluq/DMSMangoWMLayoutManager";
       flake = false;
     };
   };

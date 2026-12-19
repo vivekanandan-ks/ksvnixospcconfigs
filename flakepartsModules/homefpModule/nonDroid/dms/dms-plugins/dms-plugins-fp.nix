@@ -5,10 +5,6 @@
       url = "github:motor-dev/wallpaperCarousel";
       flake = false;
     };
-    dms-plugin-hidden-bar = {
-      url = "github:hthienloc/dms-hidden-bar";
-      flake = false;
-    };
     # dms-plugin-network-indicator = {
     #   url = "github:gemb0-0/Network-Indicator";
     #   flake = false;
@@ -49,10 +45,6 @@
     #   url = "github:felipeadeildo/dms-music-theme";
     #   flake = false;
     # };
-    dms-plugin-ambient-sound = {
-      url = "github:hthienloc/dms-ambient-sound";
-      flake = false;
-    };
     dms-plugin-storage-monitor = {
       url = "github:YoungJurry/dms-storage-monitor";
       flake = false;
@@ -92,12 +84,6 @@
           overlayOpacity = 73;
         };
       };
-      hiddenBar = {
-        src = inputs.dms-plugin-hidden-bar;
-        settings = {
-          showRegionPreview = false;
-        };
-      };
       # networkIndicator.src = inputs.dms-plugin-network-indicator;
       batteryPlus.src = inputs.dms-plugin-battery-plus;
       # usbManager.src = inputs.dms-plugin-usb-manager;
@@ -133,7 +119,6 @@
       #   };
       # };
       # musicTheme.src = inputs.dms-plugin-music-theme;
-      ambientSound.src = inputs.dms-plugin-ambient-sound;
       storageMonitor.src = inputs.dms-plugin-storage-monitor;
       dankCleaner = {
         src = inputs.dms-plugin-dank-cleaner;
@@ -197,7 +182,6 @@
     };
 
     dmsExtraPackages = [
-      pkgs.socat
       pkgs.udisks2
     ];
   };

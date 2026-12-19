@@ -1,11 +1,4 @@
 {inputs, ...}: {
-  flake-file.inputs = {
-    dms-plugin-screenkey = {
-      url = "github:hthienloc/dms-screenkey";
-      flake = false;
-    };
-  };
-
   flake.homeModules.nonDroid.dms-plugin-screenkey = {
     pkgs,
     lib,
@@ -13,9 +6,8 @@
   }: {
     programs.dank-material-shell = {
       # 1. Screenkey plugin directly from source
-      # plugins.screenkey.src = inputs.dms-plugin-screenkey;
       plugins.screenkey = {
-        src = inputs.dms-plugin-screenkey;
+        src = "${inputs.dms-plugins-hthienloc}/screenkey";
         settings = {
           enabled = false;
           animationType = "slide";

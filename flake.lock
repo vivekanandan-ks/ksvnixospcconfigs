@@ -393,22 +393,6 @@
         "type": "github"
       }
     },
-    "dms-plugin-ambient-sound": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1787897376,
-        "narHash": "sha256-HenuQh/OHTCzPN5Hlr0atxdLTWn24rxF7KaKOfFbhQg=",
-        "owner": "hthienloc",
-        "repo": "dms-ambient-sound",
-        "rev": "83fae75429af7e5eaf9d34b832dd6d2c6f569769",
-        "type": "github"
-      },
-      "original": {
-        "owner": "hthienloc",
-        "repo": "dms-ambient-sound",
-        "type": "github"
-      }
-    },
     "dms-plugin-battery-osd": {
       "flake": false,
       "locked": {
@@ -473,35 +457,19 @@
         "type": "github"
       }
     },
-    "dms-plugin-hidden-bar": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1783028647,
-        "narHash": "sha256-gCmK9oIdz9lUCrUJqyDCkZgNG5XfmqUWqe8xRz7MgJw=",
-        "owner": "hthienloc",
-        "repo": "dms-hidden-bar",
-        "rev": "21b127f44bb5ee42621df94f509a0410ec803e55",
-        "type": "github"
-      },
-      "original": {
-        "owner": "hthienloc",
-        "repo": "dms-hidden-bar",
-        "type": "github"
-      }
-    },
     "dms-plugin-mangowm-layout-manager": {
       "flake": false,
       "locked": {
-        "lastModified": 1788715707,
-        "narHash": "sha256-yZ47jDwu1STzJbfL8C2hJ0UKkK8bFdJrCRNfx1o7XzI=",
+        "lastModified": 1796927568,
+        "narHash": "sha256-wqcAXE/kdJsdY2sLQ5x7xmr3Uq1HNlYdUftWbEYOhoQ=",
         "owner": "omarluq",
-        "repo": "DMSMangoWCLayoutManager",
-        "rev": "f4824511dad314db9881a1974387a4546e5aae6d",
+        "repo": "DMSMangoWMLayoutManager",
+        "rev": "519cc7322e9df33303f49d9f0ad36d3e3fccec35",
         "type": "github"
       },
       "original": {
         "owner": "omarluq",
-        "repo": "DMSMangoWCLayoutManager",
+        "repo": "DMSMangoWMLayoutManager",
         "type": "github"
       }
     },
@@ -582,22 +550,6 @@
       "original": {
         "owner": "psyreactor",
         "repo": "dms-screencastPicker",
-        "type": "github"
-      }
-    },
-    "dms-plugin-screenkey": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1786104336,
-        "narHash": "sha256-CURkyFRVcQ7P+IpaHW7Dv7Z//cM3Da64is6UMBcRMHk=",
-        "owner": "hthienloc",
-        "repo": "dms-screenkey",
-        "rev": "526c08eeab486ca3b5b5fc88a99bfcc0c0007ec9",
-        "type": "github"
-      },
-      "original": {
-        "owner": "hthienloc",
-        "repo": "dms-screenkey",
         "type": "github"
       }
     },
@@ -709,22 +661,6 @@
       },
       "original": {
         "owner": "hthienloc",
-        "repo": "dms-plugins",
-        "type": "github"
-      }
-    },
-    "dms-plugins-sitolam": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1792854927,
-        "narHash": "sha256-23v2gMtL/MmzTxILwsiEXRCnhYNfS/wDRYxRwCEEyyI=",
-        "owner": "sitolam",
-        "repo": "dms-plugins",
-        "rev": "605dbd5f4fad8dc3a8becb19e219ec32000ce4b9",
-        "type": "github"
-      },
-      "original": {
-        "owner": "sitolam",
         "repo": "dms-plugins",
         "type": "github"
       }
@@ -1839,19 +1775,16 @@
         "dank-calendar": "dank-calendar",
         "determinate": "determinate",
         "disko": "disko",
-        "dms-plugin-ambient-sound": "dms-plugin-ambient-sound",
         "dms-plugin-battery-osd": "dms-plugin-battery-osd",
         "dms-plugin-battery-plus": "dms-plugin-battery-plus",
         "dms-plugin-caffeine": "dms-plugin-caffeine",
         "dms-plugin-dank-cleaner": "dms-plugin-dank-cleaner",
-        "dms-plugin-hidden-bar": "dms-plugin-hidden-bar",
         "dms-plugin-mangowm-layout-manager": "dms-plugin-mangowm-layout-manager",
         "dms-plugin-modern-clock": "dms-plugin-modern-clock",
         "dms-plugin-orbit-bluetooth": "dms-plugin-orbit-bluetooth",
         "dms-plugin-sands": "dms-plugin-sands",
         "dms-plugin-scratchpad-helper": "dms-plugin-scratchpad-helper",
         "dms-plugin-screencast-picker": "dms-plugin-screencast-picker",
-        "dms-plugin-screenkey": "dms-plugin-screenkey",
         "dms-plugin-stickynotes": "dms-plugin-stickynotes",
         "dms-plugin-storage-monitor": "dms-plugin-storage-monitor",
         "dms-plugin-wallpaper-carousel": "dms-plugin-wallpaper-carousel",
@@ -1859,7 +1792,6 @@
         "dms-plugins-conava": "dms-plugins-conava",
         "dms-plugins-dadangdut33": "dms-plugins-dadangdut33",
         "dms-plugins-hthienloc": "dms-plugins-hthienloc",
-        "dms-plugins-sitolam": "dms-plugins-sitolam",
         "dms-shell": "dms-shell",
         "dux-edit": "dux-edit",
         "dux-files": "dux-files",
