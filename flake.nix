@@ -76,10 +76,6 @@
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    dms-plugin-abyss = {
-      url = "github:lung595/Abyss";
-      flake = false;
-    };
     dms-plugin-ambient-sound = {
       url = "github:hthienloc/dms-ambient-sound";
       flake = false;

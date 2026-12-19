@@ -393,22 +393,6 @@
         "type": "github"
       }
     },
-    "dms-plugin-abyss": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1791732105,
-        "narHash": "sha256-BC7tbo8609pBvGbHy0YbCtDks7dAO+CRl37FcOmz0As=",
-        "owner": "lung595",
-        "repo": "Abyss",
-        "rev": "c35e0516348301cff034a3b85f79c99c1f9da672",
-        "type": "github"
-      },
-      "original": {
-        "owner": "lung595",
-        "repo": "Abyss",
-        "type": "github"
-      }
-    },
     "dms-plugin-ambient-sound": {
       "flake": false,
       "locked": {
@@ -1855,7 +1839,6 @@
         "dank-calendar": "dank-calendar",
         "determinate": "determinate",
         "disko": "disko",
-        "dms-plugin-abyss": "dms-plugin-abyss",
         "dms-plugin-ambient-sound": "dms-plugin-ambient-sound",
         "dms-plugin-battery-osd": "dms-plugin-battery-osd",
         "dms-plugin-battery-plus": "dms-plugin-battery-plus",

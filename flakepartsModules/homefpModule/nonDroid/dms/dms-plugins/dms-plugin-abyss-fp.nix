@@ -1,14 +1,8 @@
-{inputs, ...}: {
-  flake-file.inputs = {
-    dms-plugin-abyss = {
-      url = "github:lung595/Abyss";
-      flake = false;
-    };
-  };
-
+_: {
   flake.homeModules.nonDroid.dms-plugin-abyss = {pkgs, ...}: {
     programs.dank-material-shell.plugins.abyss = {
-      src = inputs.dms-plugin-abyss;
+      # Vendored from deleted github:lung595/Abyss@c35e0516 (v0.5.2, MIT).
+      src = ./dms-abyss;
       enable = true;
     };
 

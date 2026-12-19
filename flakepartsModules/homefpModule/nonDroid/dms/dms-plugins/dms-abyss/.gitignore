@@ -1,0 +1,6 @@
+# Local working files, never published
+/*.png
+!/screenshot.png
+.claude/
+# Python bytecode of the design render scripts, never published
+__pycache__/
