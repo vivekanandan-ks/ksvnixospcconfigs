@@ -64,19 +64,6 @@ _: {
       }
       {
         enabled = true;
-        id = "controlCenterButton";
-        showAudioIcon = false;
-        showBatteryIcon = false;
-        showBrightnessIcon = false;
-        showBrightnessPercent = false;
-        showDoNotDisturbIcon = false;
-        showIdleInhibitorIcon = true;
-        showMicIcon = false;
-        showMicPercent = false;
-        showPrinterIcon = false;
-      }
-      {
-        enabled = true;
         id = "scratchpadHelper";
         overflowMode = "always";
       }
@@ -107,11 +94,6 @@ _: {
       }
       {
         enabled = true;
-        id = "clipboard";
-        overflowMode = "auto";
-      }
-      {
-        enabled = true;
         id = "dankKDEConnect";
         overflowMode = "always";
       }
@@ -135,7 +117,27 @@ _: {
         id = "batteryPlus";
         overflowMode = "always";
       }
+      {
+        enabled = true;
+        id = "clipboard";
+        overflowMode = "auto";
+      }
+      {
+        enabled = true;
+        id = "controlCenterButton";
+        overflowMode = "bar";
+        showAudioIcon = false;
+        showBatteryIcon = false;
+        showBrightnessIcon = false;
+        showBrightnessPercent = false;
+        showDoNotDisturbIcon = false;
+        showIdleInhibitorIcon = true;
+        showMicIcon = false;
+        showMicPercent = false;
+        showPrinterIcon = false;
+      }
     ];
+    rightWidgets = config.dms.extraRightWidgets ++ baseRightWidgets;
   in {
     programs.dank-material-shell.settings.barConfigs = [
       {
@@ -159,7 +161,7 @@ _: {
         # Middle widgets append on the right
         centerWidgets = baseCenterWidgets ++ config.dms.extraCenterWidgets;
         # Right widgets append on the left (prepend)
-        rightWidgets = config.dms.extraRightWidgets ++ baseRightWidgets;
+        inherit rightWidgets;
 
         maximizeDetection = true;
         maximizeWidgetIcons = false;
@@ -170,7 +172,7 @@ _: {
         popupGapsManual = 4;
         position = 0;
         rightOverflowMode = "auto";
-        rightOverflowPosition = 11;
+        rightOverflowPosition = builtins.length rightWidgets - 1; # keeps chevron just left of controlCenterButton
         screenPreferences = [
           "all"
         ];
