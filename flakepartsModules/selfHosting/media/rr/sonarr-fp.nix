@@ -31,13 +31,13 @@
       systemd.services.sonarr.serviceConfig = {
         TimeoutStartSec = 300;
       };
-      systemd.services.sonarr-config.serviceConfig = {
+      systemd.services.sonarr-setup.serviceConfig = {
         TimeoutStartSec = 300;
       };
 
       systemd.services.sonarr-downloadclients = {
         requires = lib.mkForce ["sonarr.service" "qbittorrent.service"];
-        wants = ["sonarr-config.service"];
+        wants = ["sonarr-setup.service"];
         serviceConfig = {
           Restart = "on-failure";
           RestartSec = "10s";

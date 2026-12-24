@@ -14,7 +14,7 @@
       systemd.services.flaresolverr = {
         after = ["nixflix-setup-dirs.service"];
         serviceConfig = {
-          TimeoutStartSec = 360;
+          TimeoutStartSec = lib.mkForce 360;
           Nice = 10;
           IOSchedulingClass = "best-effort";
           IOSchedulingPriority = 7;

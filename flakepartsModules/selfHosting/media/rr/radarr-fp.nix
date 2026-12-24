@@ -40,13 +40,13 @@
           };
         };
 
-        systemd.services.radarr-config.serviceConfig = {
+        systemd.services.radarr-setup.serviceConfig = {
           TimeoutStartSec = 300;
         };
 
         systemd.services.radarr-downloadclients = {
           requires = lib.mkForce ["radarr.service" "qbittorrent.service"];
-          wants = ["radarr-config.service"];
+          wants = ["radarr-setup.service"];
           serviceConfig = {
             Restart = "on-failure";
             RestartSec = "10s";

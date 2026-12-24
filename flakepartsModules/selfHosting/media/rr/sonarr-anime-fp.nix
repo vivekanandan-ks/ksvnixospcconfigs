@@ -30,13 +30,13 @@
           TimeoutStartSec = 300;
         };
       };
-      systemd.services.sonarr-anime-config.serviceConfig = {
+      systemd.services.sonarr-anime-setup.serviceConfig = {
         TimeoutStartSec = 300;
       };
 
       systemd.services.sonarr-anime-downloadclients = {
         requires = lib.mkForce ["sonarr-anime.service" "qbittorrent.service"];
-        wants = ["sonarr-anime-config.service"];
+        wants = ["sonarr-anime-setup.service"];
         serviceConfig = {
           Restart = "on-failure";
           RestartSec = "10s";

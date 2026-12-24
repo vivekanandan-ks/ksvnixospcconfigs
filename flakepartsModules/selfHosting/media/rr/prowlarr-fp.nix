@@ -107,13 +107,13 @@
         TimeoutStartSec = 300;
       };
     };
-    systemd.services.prowlarr-config.serviceConfig = {
+    systemd.services.prowlarr-setup.serviceConfig = {
       TimeoutStartSec = 300;
     };
 
     systemd.services.prowlarr-downloadclients = {
       requires = lib.mkForce ["prowlarr.service" "qbittorrent.service"];
-      wants = ["prowlarr-config.service"];
+      wants = ["prowlarr-setup.service"];
       serviceConfig = {
         Restart = "on-failure";
         RestartSec = "10s";
@@ -122,7 +122,7 @@
 
     # Decouple indexer proxies from hard failure if FlareSolverr takes extra time on cold boot
     systemd.services.prowlarr-indexer-proxies = {
-      requires = lib.mkForce ["prowlarr-config.service" "prowlarr-tags.service"];
+      requires = lib.mkForce ["prowlarr-setup.service" "prowlarr-tags.service"];
       after = ["flaresolverr.service"];
       wants = ["flaresolverr.service"];
       serviceConfig = {

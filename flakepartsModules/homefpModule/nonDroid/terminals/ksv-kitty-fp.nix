@@ -20,6 +20,8 @@ _: {
           #background_opacity 0.7
           background_blur 1
           dynamic_background_opacity yes
+          # Match Kitty's default binding flags so no unconfirmed fallback stays active
+          map --allow-fallback=shifted,ascii ctrl+shift+w close_window_with_confirmation
 
           # terminal bell
           enable_audio_bell no

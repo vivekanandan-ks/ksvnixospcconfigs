@@ -73,13 +73,7 @@
     programs.dank-material-shell.plugins = {
       # Standalone Plugins
       wallpaperCarousel = {
-        src = pkgs.applyPatches {
-          name = "dms-plugin-wallpaper-carousel-patched";
-          src = inputs.dms-plugin-wallpaper-carousel;
-          patches = [
-            ./per-monitor-wallpaper-carousel.patch
-          ];
-        };
+        src = inputs.dms-plugin-wallpaper-carousel;
         settings = {
           overlayOpacity = 73;
         };

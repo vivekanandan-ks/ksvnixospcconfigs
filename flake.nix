@@ -5,7 +5,7 @@
     inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./flakepartsModules);
 
   nixConfig = {
-    cores = 2;
+    cores = 0;
     eval-cores = 2;
     eval-max-fibers = 4;
     extra-experimental-features = [
@@ -41,7 +41,7 @@
       "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0="
       "devenv.cachix.org-1:w1cLUi8dv3hnoSPGAuibQv+f9TZLr6cv/Hm9XgU50cw="
     ];
-    max-jobs = 2;
+    max-jobs = "auto";
   };
 
   inputs = {
@@ -241,7 +241,7 @@
       };
     };
     nixpkgs = {
-      url = "github:nixos/nixpkgs/c555305170f8bdcc9d420912c04cdf3d6d61d08c";
+      url = "github:nixos/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
     };
     nur = {
       url = "github:nix-community/NUR";

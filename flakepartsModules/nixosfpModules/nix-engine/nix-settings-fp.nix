@@ -37,8 +37,8 @@
 in {
   # ─── UNIVERSAL STANDALONE CACHES (Owned by base nix-settings) ─────────────
   flake-file.nixConfig = {
-    max-jobs = 2;
-    cores = 2;
+    max-jobs = "auto";
+    cores = 0;
     eval-cores = 2;
     eval-max-fibers = 4;
 
