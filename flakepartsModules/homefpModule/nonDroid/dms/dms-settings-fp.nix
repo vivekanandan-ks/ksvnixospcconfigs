@@ -31,7 +31,7 @@ _: {
       clipboardVisibleEntryActions = ["pin" "edit" "delete" "copy" "paste"];
       clockDateFormat = "ddd MMM d";
       clockFormat = "24h";
-      configVersion = 52;
+      configVersion = 55;
       connectedFrameBarStyleBackups = {};
       controlCenterColumns = 8; # keeps 8-col integer grid (2.2 defaults to 7)
       currentThemeCategory = "dynamic";

@@ -5,7 +5,7 @@ This directory contains the modular, dendritic Home Manager configuration for **
 > [!IMPORTANT]
 > **Schema Versioning (`configVersion`) Rules**:
 >
-> - **Settings Schema (`dms-settings-fp.nix`)**: Must stay locked to **`52`** (`SettingsData.settingsConfigVersion`).
+> - **Settings Schema (`dms-settings-fp.nix`)**: Must stay locked to **`55`** (`SettingsData.settingsConfigVersion`).
 > - **Session Schema (`dms-session.json`)**: Must stay locked to **`8`** (`SessionData.sessionConfigVersion`).
 > - **Do not manually edit or increment `configVersion`**: Upstream DMS runs destructive migration routines on startup if `configVersion` is lower than expected (e.g., Migration 27 doubles all control center grid cell widths). Only update these version numbers when upstream DMS officially bumps its schema version after a `flake.lock` update.
 
@@ -18,7 +18,7 @@ flakepartsModules/homefpModule/nonDroid/dms/
 ├── dms-README.md                 # This file: core architecture & versioning rules
 ├── dms-fp.nix                    # Wrapper derivation, session initialization & systemd service
 ├── dms-options-fp.nix            # Declares dms.extra* widget and package options
-├── dms-settings-fp.nix           # Core scalar and complex settings (configVersion = 52)
+├── dms-settings-fp.nix           # Core scalar and complex settings (configVersion = 55)
 ├── dms-bars-fp.nix               # Bar configs with directional widget merging
 ├── dms-control-center-fp.nix     # Control Center grid layout sorted by (row, col)
 ├── dms-session.json              # State / position tracking (configVersion = 8)

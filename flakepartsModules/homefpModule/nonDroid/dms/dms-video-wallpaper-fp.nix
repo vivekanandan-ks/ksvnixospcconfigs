@@ -35,7 +35,7 @@
 
     physicalFillModes =
       lib.genAttrs physicalDisplayKeys (_:
-        lib.mkForce "PreserveAspectCrop");
+        lib.mkForce "Fill");
   in {
     # 1. Symlink into ~/Pictures for easy user access
     home.file."Pictures/VideoWallpapers".source = videoFolder;
@@ -54,7 +54,6 @@
       wallpaperCyclingMode = lib.mkForce "interval";
       wallpaperCyclingInterval = lib.mkForce 300;
       wallpaperCyclingVideoEnd = lib.mkForce false;
-      wallpaperFillMode = lib.mkForce "PreserveAspectCrop";
 
       # Enable cycling & fill mode for all physical displays (including laptop eDP-1, USB docks, projectors)
       monitorCyclingSettings = physicalCyclingSettings;

@@ -144,7 +144,7 @@ _: {
         attachToScreenEdge = false;
         autoHide = false;
         barInsetPadding = 0;
-        batteryColorMode = "lowcharging";
+        batteryColorMode = "theme";
         borderEnabled = false;
         bottomGap = 0;
         clickThrough = false;

@@ -118,7 +118,6 @@
     "HEADLESS-1": "Fill"
   },
   "perMonitorWallpaper": true,
-  "terminalOverride": "kitty",
   "wallpaperCyclingEnabled": true,
   "wallpaperCyclingInterval": 300,
   "wallpaperCyclingMode": "interval",
